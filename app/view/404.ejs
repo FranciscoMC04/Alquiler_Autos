@@ -1,0 +1,18 @@
+<%- include('partials/head', { title: typeof title !== 'undefined' ? title : 'Error' }) %>
+<%- include('partials/nav') %>
+
+<main class="flex min-h-[70vh] items-center justify-center px-4 pt-20">
+    <div class="card fade-in max-w-md p-10 text-center">
+        <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
+            <span class="text-3xl font-bold">!</span>
+        </div>
+        <h1 class="text-xl font-bold text-slate-900 dark:text-white"><%= typeof title !== 'undefined' ? title : 'Operación fallida' %></h1>
+        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400"><%= typeof message !== 'undefined' ? message : 'No se pudo completar la operación. Verifica los datos e intenta de nuevo.' %></p>
+        <a href="<%= typeof backUrl !== 'undefined' ? backUrl : '/' %>" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500">Volver</a>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+</body>
+</html>

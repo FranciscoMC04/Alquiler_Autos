@@ -1,0 +1,47 @@
+<%- include('../partials/head', { title: 'Editar Automóvil' }) %>
+<%- include('../partials/nav', { active: 'cars' }) %>
+
+<main class="fade-in mx-auto max-w-lg px-4 pb-12 pt-20 sm:px-6">
+    <div class="card p-6 sm:p-8">
+        <h1 class="text-xl font-bold text-slate-900 dark:text-white">Editar automóvil</h1>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Actualiza los datos del vehículo.</p>
+
+        <%- include('../partials/form-alert') %>
+
+        <form class="mt-6 space-y-5" action="/cars/<%= cars.token %>/update" method="POST">
+            <div>
+                <label for="placa" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Placa</label>
+                <input type="text" name="placa" id="placa" value="<%= cars.placa %>" class="input-field" required />
+            </div>
+            <div>
+                <label for="modelo" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Modelo</label>
+                <input type="text" name="modelo" id="modelo" value="<%= cars.modelo %>" class="input-field" required />
+            </div>
+            <div>
+                <label for="color" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Color</label>
+                <input type="text" name="color" id="color" value="<%= cars.color %>" class="input-field" required />
+            </div>
+            <div>
+                <label for="marca" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Marca</label>
+                <input type="text" name="marca" id="marca" value="<%= cars.marca %>" class="input-field" required />
+            </div>
+            <div>
+                <label for="garaje_id" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Garaje</label>
+                <select id="garaje_id" name="garaje_id" required class="input-field">
+                    <% garajes.forEach(garaje => { %>
+                        <option value="<%= garaje.garaje_id %>" <%= String(garaje.garaje_id) === String(cars.garaje_id) ? 'selected' : '' %>><%= garaje.nombre %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button type="submit" class="flex-1 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">Actualizar</button>
+                <a href="/cars" class="flex-1 rounded-xl border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

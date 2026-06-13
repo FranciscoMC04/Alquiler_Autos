@@ -1,0 +1,49 @@
+<%- include('../partials/head', { title: 'Automóviles' }) %>
+<%- include('../partials/nav', { active: 'cars' }) %>
+
+<main class="fade-in mx-auto max-w-7xl px-4 pb-12 pt-20 sm:px-6 lg:px-8">
+    <%- include('../partials/page-header', { title: 'Automóviles', subtitle: 'Flota de vehículos disponibles', newUrl: '/cars/new', searchAction: '/cars', search, searchPlaceholder: 'Buscar por placa o modelo' }) %>
+
+    <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
+                    <tr>
+                        <th class="px-6 py-4">Placa</th>
+                        <th class="px-6 py-4">Modelo</th>
+                        <th class="px-6 py-4 hidden sm:table-cell">Color</th>
+                        <th class="px-6 py-4 hidden md:table-cell">Marca</th>
+                        <th class="px-6 py-4">Garaje</th>
+                        <th class="px-6 py-4 text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                    <% cars.forEach(car => { %>
+                        <tr class="transition hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                            <td class="px-6 py-4 font-medium text-slate-900 dark:text-white"><%= car.placa %></td>
+                            <td class="px-6 py-4"><%= car.modelo %></td>
+                            <td class="px-6 py-4 hidden sm:table-cell"><%= car.color %></td>
+                            <td class="px-6 py-4 hidden md:table-cell"><%= car.marca %></td>
+                            <td class="px-6 py-4"><span class="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300"><%= car.garaje_id %></span></td>
+                            <td class="px-6 py-4">
+                                <div class="flex flex-wrap justify-end gap-2">
+                                    <a href="/cars/<%= car.token %>/edit" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-500">Editar</a>
+                                    <form action="/cars/<%= car.token %>/delete" method="POST">
+                                        <button type="submit" class="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-rose-500">Eliminar</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <%- include('../partials/pagination', { baseUrl: '/cars', currentPage, totalPages, search }) %>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

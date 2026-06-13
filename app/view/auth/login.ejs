@@ -1,0 +1,80 @@
+<%- include('../partials/head', { title: 'Iniciar sesión' }) %>
+
+<main class="fade-in relative flex min-h-screen">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute inset-0 bg-slate-950/10 dark:bg-slate-950/30"></div>
+
+    <!-- Lado izquierdo: icono auto -->
+    <section class="relative hidden w-1/2 flex-col items-center justify-center p-12 lg:flex">
+        <div class="absolute inset-0 bg-black/10 dark:bg-black/20"></div>
+        <div class="relative z-10 flex flex-col items-center text-center">
+            <div class="mb-8 flex h-40 w-40 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm ring-1 ring-white/25">
+                <svg class="h-24 w-24 text-white drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11M5 11h14v5a2 2 0 01-2 2H7a2 2 0 01-2-2v-5z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 11l2-3h10l2 3"/>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-bold tracking-tight text-white">AutoMóvil</h1>
+            <p class="mt-3 max-w-sm text-lg text-indigo-100">Gestión profesional de alquiler de vehículos</p>
+        </div>
+    </section>
+
+    <!-- Lado derecho: formulario -->
+    <section class="relative flex w-full flex-col justify-center px-6 py-12 sm:px-12 lg:w-1/2 lg:px-16 xl:px-24">
+        <div class="absolute inset-0 bg-white/95 dark:bg-slate-950/95 lg:rounded-l-[2rem] lg:shadow-2xl"></div>
+
+        <div class="relative z-10 mx-auto w-full max-w-md">
+            <!-- Logo móvil -->
+            <div class="mb-8 flex items-center gap-3 lg:hidden">
+                <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11M5 11h14v5a2 2 0 01-2 2H7a2 2 0 01-2-2v-5z"/>
+                    </svg>
+                </span>
+                <div>
+                    <p class="text-lg font-bold text-slate-900 dark:text-white">AutoMóvil</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Iniciar sesión</p>
+                </div>
+            </div>
+
+            <div class="hidden lg:block">
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Bienvenido</h2>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Ingresa tus credenciales para continuar</p>
+            </div>
+
+            <div class="card mt-6 p-6 sm:p-8 lg:mt-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+                <%- include('../partials/form-alert') %>
+
+                <form class="space-y-5" action="/login" method="POST">
+                    <div>
+                        <label for="username" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Usuario</label>
+                        <input type="text" name="username" id="username" value="<%= form.username || '' %>" autocomplete="username" class="input-field" required />
+                    </div>
+                    <div>
+                        <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Contraseña</label>
+                        <input type="password" name="password" id="password" autocomplete="current-password" class="input-field" required />
+                    </div>
+                    <button type="submit" class="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-500">
+                        Iniciar sesión
+                    </button>
+                </form>
+            </div>
+
+            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400 lg:text-left">
+                Acceso restringido al personal autorizado
+            </p>
+        </div>
+    </section>
+</main>
+
+<div class="fixed top-4 right-4 z-50">
+    <button id="theme-toggle" type="button" aria-label="Cambiar tema"
+        class="rounded-xl border border-slate-200/50 bg-white/80 p-2.5 text-slate-600 shadow-sm backdrop-blur-sm transition hover:bg-white dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-300">
+        <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+    </button>
+</div>
+
+<%- include('../partials/scripts') %>
+</body>
+</html>

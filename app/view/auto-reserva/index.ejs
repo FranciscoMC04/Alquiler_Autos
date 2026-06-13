@@ -1,0 +1,53 @@
+<%- include('../partials/head', { title: 'Reservas' }) %>
+<%- include('../partials/nav', { active: 'auto-reserva' }) %>
+
+<main class="fade-in mx-auto max-w-7xl px-4 pb-12 pt-20 sm:px-6 lg:px-8">
+    <%- include('../partials/page-header', { title: 'Reservas activas', subtitle: 'Automóviles actualmente en alquiler', newUrl: '/auto-reserva/new', searchAction: '/auto-reserva', search, searchPlaceholder: 'Buscar por placa' }) %>
+
+    <div class="card overflow-hidden">
+        <% if (carsR.length > 0) { %>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
+                        <tr>
+                            <th class="px-6 py-4">Placa</th>
+                            <th class="px-6 py-4">Precio</th>
+                            <th class="px-6 py-4 hidden sm:table-cell">Litros iniciales</th>
+                            <th class="px-6 py-4 hidden md:table-cell">Inicio</th>
+                            <th class="px-6 py-4 hidden md:table-cell">Fin</th>
+                            <th class="px-6 py-4 text-right">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <% carsR.forEach(carR => { %>
+                            <tr class="transition hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                                <td class="px-6 py-4 font-medium text-slate-900 dark:text-white"><%= carR.placa %></td>
+                                <td class="px-6 py-4">S/ <%= carR.precio_alquiler %></td>
+                                <td class="px-6 py-4 hidden sm:table-cell"><%= carR.litros_inicial %> L</td>
+                                <td class="px-6 py-4 hidden md:table-cell text-slate-500 dark:text-slate-400"><%= carR.fecha_inicio ? new Date(carR.fecha_inicio).toLocaleDateString('es-PE') : '—' %></td>
+                                <td class="px-6 py-4 hidden md:table-cell text-slate-500 dark:text-slate-400"><%= carR.fecha_fin ? new Date(carR.fecha_fin).toLocaleDateString('es-PE') : '—' %></td>
+                                <td class="px-6 py-4 text-right">
+                                    <form action="/auto-reserva/<%= carR.token %>/entregar" method="POST">
+                                        <button type="submit" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-amber-500">Entregar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="p-12 text-center">
+                <p class="text-slate-500 dark:text-slate-400">No hay reservas activas.</p>
+                <a href="/auto-reserva/new" class="mt-4 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">Crear reserva</a>
+            </div>
+        <% } %>
+    </div>
+
+    <%- include('../partials/pagination', { baseUrl: '/auto-reserva', currentPage, totalPages, search }) %>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

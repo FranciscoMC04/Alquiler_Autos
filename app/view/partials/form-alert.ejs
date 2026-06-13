@@ -1,0 +1,8 @@
+<% if (typeof error !== 'undefined' && error) { %>
+<div class="mb-5 rounded-xl border px-4 py-3 <%= error.type === 'user'
+    ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200'
+    : 'border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200' %>">
+    <p class="text-xs font-bold uppercase tracking-wide"><%= error.label %></p>
+    <p class="mt-1 text-sm"><%= error.message %></p>
+</div>
+<% } %>

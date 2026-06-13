@@ -1,0 +1,68 @@
+<nav class="glass-nav fixed top-0 z-50 w-full border-b border-slate-200/80 bg-white/80 dark:border-slate-800/80 dark:bg-slate-950/80">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <a href="/" class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white shadow-lg shadow-indigo-500/30">A</span>
+            <div class="hidden sm:block">
+                <p class="text-sm font-bold tracking-tight text-slate-900 dark:text-white">AutoMóvil</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Sistema de alquiler</p>
+            </div>
+        </a>
+
+        <div class="hidden items-center gap-1 md:flex">
+            <% const links = [
+                { href: '/clients', label: 'Clientes', key: 'clients' },
+                { href: '/cars', label: 'Automóviles', key: 'cars' },
+                { href: '/garaje', label: 'Garajes', key: 'garaje' },
+                { href: '/agencia', label: 'Agencias', key: 'agencia' },
+                { href: '/auto-reserva', label: 'Reservas', key: 'auto-reserva' }
+            ]; %>
+            <% links.forEach(link => { %>
+                <a href="<%= link.href %>"
+                    class="rounded-lg px-3 py-2 text-sm font-medium transition <%= (typeof active !== 'undefined' && active === link.key) ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white' %>">
+                    <%= link.label %>
+                </a>
+            <% }) %>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <% if (typeof user !== 'undefined' && user) { %>
+                <span class="hidden text-sm text-slate-600 dark:text-slate-300 sm:inline"><%= user.nombre %></span>
+                <form action="/logout" method="POST">
+                    <button type="submit" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                        Salir
+                    </button>
+                </form>
+            <% } %>
+
+            <button id="theme-toggle" type="button" aria-label="Cambiar tema"
+                class="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
+                class="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950 mobile-menu-enter">
+        <div class="flex flex-col gap-1">
+            <% links.forEach(link => { %>
+                <a href="<%= link.href %>"
+                    class="rounded-lg px-3 py-2.5 text-sm font-medium transition <%= (typeof active !== 'undefined' && active === link.key) ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800' %>">
+                    <%= link.label %>
+                </a>
+            <% }) %>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <form action="/logout" method="POST" class="pt-2">
+                    <button type="submit" class="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10">
+                        Cerrar sesión (<%= user.nombre %>)
+                    </button>
+                </form>
+            <% } %>
+        </div>
+    </div>
+</nav>
+

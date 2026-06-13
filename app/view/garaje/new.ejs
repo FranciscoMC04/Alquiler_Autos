@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: 'Nuevo Garaje' }) %>
+<%- include('../partials/nav', { active: 'garaje' }) %>
+
+<main class="fade-in mx-auto max-w-lg px-4 pb-12 pt-20 sm:px-6">
+    <div class="card p-6 sm:p-8">
+        <h1 class="text-xl font-bold text-slate-900 dark:text-white">Nuevo garaje</h1>
+
+        <%- include('../partials/form-alert') %>
+
+        <form class="mt-6 space-y-5" action="/garaje" method="POST">
+            <div>
+                <label for="nombre" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Nombre</label>
+                <input type="text" name="nombre" id="nombre" value="<%= form.nombre || '' %>" class="input-field" required />
+            </div>
+            <div>
+                <label for="ubicacion" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Ubicación</label>
+                <input type="text" name="ubicacion" id="ubicacion" value="<%= form.ubicacion || '' %>" class="input-field" required />
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button type="submit" class="flex-1 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500">Guardar</button>
+                <a href="/garaje" class="flex-1 rounded-xl border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

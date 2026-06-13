@@ -1,0 +1,2 @@
+
+export const SECRET = process.env.JWT_SECRET || "missecretito";

@@ -1,0 +1,106 @@
+<%- include('../partials/head', { title: 'Nueva Reserva' }) %>
+<%- include('../partials/nav', { active: 'auto-reserva' }) %>
+
+<main class="fade-in mx-auto max-w-3xl px-4 pb-12 pt-20 sm:px-6">
+    <div class="card p-6 sm:p-8">
+        <h1 class="text-xl font-bold text-slate-900 dark:text-white">Nueva reserva</h1>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Asigna un vehículo a un cliente con fechas de alquiler.</p>
+
+        <%- include('../partials/form-alert') %>
+
+        <form class="mt-6 grid gap-5 sm:grid-cols-2" action="/auto-reserva" method="POST">
+            <div>
+                <label for="placa" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Vehículo</label>
+                <select id="placa" name="placa" required class="input-field">
+                    <option value="" disabled <%= !form.placa ? 'selected' : '' %>>Seleccione auto</option>
+                    <% autos.forEach(auto => { %>
+                        <option value="<%= auto.placa %>" <%= form.placa === auto.placa ? 'selected' : '' %>><%= auto.placa %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div>
+                <label for="cliente_id" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Cliente</label>
+                <select id="cliente_id" name="cliente_id" required class="input-field">
+                    <option value="" disabled <%= !form.cliente_id ? 'selected' : '' %>>Seleccione cliente</option>
+                    <% clients.forEach(cliente => { %>
+                        <option value="<%= cliente.cliente_id %>" <%= String(form.cliente_id) === String(cliente.cliente_id) ? 'selected' : '' %>><%= cliente.nombre %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div>
+                <label for="agencia_id" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Agencia</label>
+                <select id="agencia_id" name="agencia_id" required class="input-field">
+                    <option value="" disabled <%= !form.agencia_id ? 'selected' : '' %>>Seleccione agencia</option>
+                    <% agencias.forEach(agencia => { %>
+                        <option value="<%= agencia.agencia_id %>" <%= String(form.agencia_id) === String(agencia.agencia_id) ? 'selected' : '' %>><%= agencia.nombre %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div>
+                <label for="precio" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Precio de alquiler</label>
+                <input type="text" name="precio" id="precio" value="<%= form.precio || '' %>" class="input-field" placeholder="0.00" required />
+            </div>
+
+            <div>
+                <label for="gasolina" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Litros iniciales</label>
+                <input type="text" name="gasolina" id="gasolina" value="<%= form.gasolina || '' %>" class="input-field" placeholder="0.00" required />
+            </div>
+
+            <div>
+                <label for="fecha_inicio" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Fecha inicio</label>
+                <input type="datetime-local" name="fecha_inicio" id="fecha_inicio" value="<%= form.fecha_inicio || '' %>" class="input-field" required />
+            </div>
+
+            <div>
+                <label for="fecha_final" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Fecha fin</label>
+                <input type="datetime-local" name="fecha_final" id="fecha_final" value="<%= form.fecha_final || '' %>" class="input-field" required />
+            </div>
+
+            <div class="sm:col-span-2 flex gap-3 pt-2">
+                <button type="submit" class="flex-1 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500">Guardar reserva</button>
+                <a href="/auto-reserva" class="flex-1 rounded-xl border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    const autos = <%- JSON.stringify(reservas) %>;
+    const reservations = <%- JSON.stringify(reservation) %>;
+    const selectPlaca = document.getElementById('placa');
+    const inputPrecio = document.getElementById('precio');
+    const inputGasolina = document.getElementById('gasolina');
+    const inputFechaInicio = document.getElementById('fecha_inicio');
+
+    function toDatetimeLocal(fechaISO) {
+        if (!fechaISO) return '';
+        const d = new Date(fechaISO);
+        d.setDate(d.getDate() + 1);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const hours = String(d.getHours()).padStart(2, '0');
+        const minutes = String(d.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day}T${hours}:${minutes}`;
+    }
+
+    selectPlaca.addEventListener('change', function () {
+        if (inputPrecio.value || inputGasolina.value || inputFechaInicio.value) return;
+        const placaSeleccionada = selectPlaca.value;
+        const auto = autos.find(a => a.placa === placaSeleccionada);
+        const reserva = reservations.find(r => r.reserva_id === auto?.reserva_id);
+        if (auto && reserva) {
+            inputPrecio.value = auto.precio_alquiler;
+            inputGasolina.value = auto.litros_inicial;
+            inputFechaInicio.value = toDatetimeLocal(reserva.fecha_fin);
+        }
+    });
+</script>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>
